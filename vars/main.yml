@@ -24,17 +24,20 @@ _dns_datadir:
   default: /var/named
   Alpine: /var/bind
   Debian: /var/lib/bind
-  Suse: /var/lib/named/var/named
+  # Leap 15 runs named in a chroot, Leap 16 and Tumbleweed do not.
+  Suse-15: /var/lib/named/var/named
+  Suse: /var/lib/named
 
-dns_datadir: "{{ _dns_datadir[ansible_facts['os_family']] | default(_dns_datadir['default']) }}"
+dns_datadir: "{{ _dns_datadir[ansible_facts['os_family'] ~ '-' ~ ansible_facts['distribution_major_version']] | default(_dns_datadir[ansible_facts['os_family']] | default(_dns_datadir['default'])) }}"
 
 _dns_confdir:
   default: /etc
   Alpine: /etc/bind
   Debian: /etc/bind
-  Suse: /var/lib/named/etc
+  Suse-15: /var/lib/named/etc
+  Suse: /etc
 
-dns_confdir: "{{ _dns_confdir[ansible_facts['os_family']] | default(_dns_confdir['default']) }}"
+dns_confdir: "{{ _dns_confdir[ansible_facts['os_family'] ~ '-' ~ ansible_facts['distribution_major_version']] | default(_dns_confdir[ansible_facts['os_family']] | default(_dns_confdir['default'])) }}"
 
 _dns_group:
   default: named
