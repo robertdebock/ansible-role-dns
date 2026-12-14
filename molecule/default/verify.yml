@@ -7,7 +7,7 @@
   vars:
     _nslookup_package:
       Alpine: bind-tools
-      Archlinux: dnsutils
+      Archlinux: bind
       Debian: dnsutils
       RedHat: &redhat_nslookup_package bind-utils
       Rocky: *redhat_nslookup_package

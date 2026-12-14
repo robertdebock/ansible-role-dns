@@ -8,6 +8,8 @@ _dns_packages:
   Alpine:
     - bind
     - bind-tools
+  Archlinux:
+    - bind
   Debian:
     - bind9
     - bind9utils
@@ -55,6 +57,7 @@ dns_owner: "{{ _dns_owner[ansible_facts['os_family']] | default(_dns_owner['defa
 _dns_service:
   default: bind
   Alpine: named
+  Archlinux: named
   Debian-10: bind9
   Debian: named
   RedHat: named
